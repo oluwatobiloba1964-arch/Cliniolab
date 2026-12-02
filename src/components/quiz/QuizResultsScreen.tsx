@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { IncorrectRationale } from '@/components/quiz/IncorrectRationale';
 import { parseArrayAnswer, parseObjectAnswer, formatAnswerDisplay } from '@/lib/quizAnswers';
+// src/components/quiz/QuizResultsScreen.tsx
 import { COPIED_EXPLANATIONS_KEY, makeId, readJson, writeJson } from '@/lib/services/localExtrasService';
 import type { QuizXpAward } from '@/lib/services/gamificationService';
 import { AnimatedScoreReveal } from '@/components/quiz/AnimatedScoreReveal';
@@ -525,7 +526,7 @@ export function QuizResultsScreen({
                 </details>
               )}
               {pq.explanation && (
-                <details className="mt-2 group rounded-lg border border-ink-100 bg-ink-50/60 p-2.5">
+                <details open className="mt-2 group rounded-lg border border-ink-100 bg-ink-50/60 p-2.5">
                   <summary className="cursor-pointer select-none list-none flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-400">
                     Explanation
                     <span className="text-ink-300 transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
