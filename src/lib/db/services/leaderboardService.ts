@@ -1,3 +1,4 @@
+// src/lib/db/services/leaderboardService.ts
 import { getDb } from '@/lib/db/client';
 import type { LeaderboardEntry } from '@/types';
 
@@ -152,6 +153,7 @@ export async function getQuizLeaderboard(
       WHERE a.quiz_id = ?
         AND a.counts_for_leaderboard = 1
       GROUP BY a.user_id
+      HAVING avg_percentage >= 20
       ORDER BY avg_percentage DESC
       LIMIT ?`
     )
@@ -177,6 +179,9 @@ export async function getUserQuizRank(
       WHERE a.quiz_id = ?
         AND a.counts_for_leaderboard = 1
       GROUP BY a.user_id
+      HAVING MAX(
+        CAST(a.score AS REAL) / a.total_questions * 100
+      ) >= 20
       ORDER BY MAX(
         CAST(a.score AS REAL) / a.total_questions * 100
       ) DESC`
